@@ -419,6 +419,9 @@ export function SketchSheet() {
         <span className="cad-sketch-title" data-test="cad-sketch-title">
           Sketch · {planeName}
         </span>
+        <span className="cad-sketch-count" data-test="cad-sketch-count">
+          {draft.entities.length} {draft.entities.length === 1 ? 'piece' : 'pieces'} · {draft.constraints.length} {draft.constraints.length === 1 ? 'constraint' : 'constraints'}
+        </span>
         <div className="cad-sketch-tools" role="toolbar" aria-label="Sketch tools">
           {TOOLS.map((t) => (
             <button key={t.id} className={`icobtn${tool === t.id ? ' on' : ''}`} title={t.title} aria-label={t.label} onClick={() => setTool(t.id)}>
